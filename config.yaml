@@ -1,0 +1,62 @@
+# 监控的股票列表
+symbols:
+  - sh600000  # 平安银行
+  - sh601398  # 工商银行
+  - sh600519  # 贵州茅台
+  - sh600036  # 招商银行
+  - sh601988  # 中国银行
+  - sh601857  # 中国石油
+  - sh600028  # 中国石化
+  - sh601390  # 中国中铁
+  - sh601211  # 国泰君安
+  - sh600893  # 中孚实业
+
+# 市场数据源
+market:
+  provider: "sina"
+  update_interval: 1s
+  kline_periods:
+    - "1m"
+    - "5m"
+    - "15m"
+    - "60m"
+    - "1d"
+  cache_size: 1000
+
+# DeepSeek LLM配置
+llm:
+  provider: "deepseek"
+  api_key: "${DEEPSEEK_API_KEY}"
+  model: "deepseek-chat"
+  timeout: 10s
+  cache_ttl: 5m
+  max_tokens: 500
+
+# 数据库
+db:
+  type: "sqlite"
+  path: "./data/quant.db"
+  max_connections: 10
+
+# 风险管理（100块本金）
+risk:
+  max_loss_per_trade: 5.0      # 单笔最大亏损5块
+  max_position_size: 50.0      # 单笔头寸最大50块
+  daily_loss_limit: 20.0       # 日亏损限制20块
+  stop_loss_ratio: 0.02        # 2%止损
+  take_profit_ratio: 0.05      # 5%止盈
+  max_positions: 3             # 最多同时持仓3只
+
+# HTTP API
+http:
+  listen: "0.0.0.0:8080"
+  timeout: 30s
+  cors_enabled: true
+  cors_origins:
+    - "*"
+
+# 日志
+logger:
+  level: "info"
+  format: "json"
+  output: "stdout"
